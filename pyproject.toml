@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "advertising-campaign-copilot"
-version = "1.0.0"
+version = "1.1.1"
 description = "Offline, objective-aware campaign planning and optimization workflow."
 readme = "README.md"
 requires-python = ">=3.10"

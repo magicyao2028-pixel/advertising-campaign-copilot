@@ -2,7 +2,7 @@
 
 ## Current state
 
-- Release: v1.0.0
+- Current local candidate: v1.1.1; uncommitted and unpublished pending independent review and explicit publication authorization.
 - Maintenance rounds completed: 10/10
 - M4: governed creative-feedback replay, regression evidence, reviewer trial, and seven-claim evidence index
 - M5: explicit minimum-sample checks for impressions, clicks and conversions; low-information cells are held for testing even when policy factors would otherwise qualify them for scale; eight-claim evidence index and trial regression.
@@ -60,3 +60,16 @@ The planned ten-round maintenance sequence is complete. Any later model, connect
 - accepted feedback reconciles only to current review IDs and matching cell/action state;
 - one stale deferred synthetic review is visible without changing budget, approval, campaign state or platform state;
 - 78 offline tests and the deterministic M10 trial pass.
+
+## P4 local candidate: Trial governance receipts
+
+- Reproduced on baseline `eb773dee08507b8dcee92e8b704c2e22d2c43ae0`: Trial still passed when review history reported one external action; the final writer also accepted boolean `false` in an integer write counter with cached PASS intact.
+- Trial schema 1.1 retains baseline and creative-feedback receipts, checks exact boolean/integer values and nested recommendation/queue/export items, and lists invalid paths. The writer checks actual receipts again before saving; CLI FAIL exits with status 1.
+- Package and module versions are aligned at 1.1.1 (the previous changelog already recorded 1.1.0 while package metadata still read 1.0.0).
+- 85 offline tests, including final-writer receipt mutations, and a noneditable wheel-installed Trial pass locally. Reports are linked from the existing run claim in the evidence index.
+- The ten-round maintenance count stays 10/10. No new remote CI or public-release claim is made for these local changes.
+- This validates synthetic returned receipts; it cannot prove real-world absence of platform actions, authenticate receipts, or certify policy compliance.
+
+### P4-S1-R1 local recovery
+
+DOT denied the original candidate because malformed required containers could raise during failure rendering and leave older PASS artifacts visible. The user authorized one additional attempt (original three plus one; four total). The recovered writer validates required container shapes, preserves invalid raw receipts, uses diagnostic-only Markdown for FAIL, and prepares/stages both outputs before replacement. Package/module 1.1.1 and Trial schema 1.1 remain unpublished candidate versions. The new regression covers pre-existing PASS across 91 container mutations, five nonobject report values and staged-pair publication. The full local suite is now 88 tests; independent DOT re-review remains required. Filesystem permission failures and process crashes are outside the paired-output guarantee.

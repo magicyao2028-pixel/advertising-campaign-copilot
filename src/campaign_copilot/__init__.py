@@ -17,4 +17,4 @@ __all__ = [
     "build_experiment_queue", "build_experiment_review_export", "summarize_experiment_review_history", "replay_reviewer_feedback",
     "reconcile_campaign_review_feedback",
 ]
-__version__ = "1.0.0"
+__version__ = "1.1.1"

@@ -1,8 +1,10 @@
 # Campaign Copilot Trial Readiness
 
-> Synthetic offline verification; no ad, budget or platform write is executed.
+> Synthetic offline verification; inspect the governance receipt result below.
 
 - Overall: **PASS**
+- Governance receipts: **PASS**
+- Invalid governance paths: none
 - Baseline: `ready_for_human_review`
 - Feedback cases blocked as expected: 2/2
 - Pending feedback excluded: 1

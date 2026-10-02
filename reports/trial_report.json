@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "trial_id": "TRIAL-CAMPAIGN-001",
   "source_data": "synthetic",
   "overall_passed": true,
@@ -216,7 +216,11 @@
       "claim_id": "CAMPAIGN-RUN-001",
       "artifact_paths": [
         "src/campaign_copilot/trial.py",
-        "docs/TRIAL_GUIDE.md"
+        "docs/TRIAL_GUIDE.md",
+        "tests/test_trial_governance.py",
+        "tests/test_trial_failure_artifacts.py",
+        "reports/trial_report.json",
+        "reports/trial_report.md"
       ],
       "passed": true
     },
@@ -321,5 +325,264 @@
     "Policy rules are a screening aid and require current platform, product and jurisdiction review.",
     "All campaign data and feedback are synthetic; no live spend, advertiser adoption or performance outcome is claimed.",
     "A real pilot requires verified substantiation, authenticated owners, approved budgets, live-data quality controls and explicit approval before any platform write."
-  ]
+  ],
+  "baseline_governance": {
+    "human_owner": "Campaign Manager",
+    "human_approval_required": true,
+    "platform_write_executed": false,
+    "max_reallocation_pct": 20.0
+  },
+  "baseline_recommendations": [
+    {
+      "cell_id": "CELL-SEARCH-A",
+      "action": "candidate_scale",
+      "reason": "All weighted factors in OBJ-REV-001 meet the declared thresholds.",
+      "objective": "revenue",
+      "objective_policy_id": "OBJ-REV-001",
+      "policy_score": {
+        "score": 100,
+        "scale_score": 100,
+        "factors": [
+          {
+            "factor": "roas_target_met",
+            "weight": 60,
+            "observed": 3.33,
+            "operator": ">=",
+            "threshold": 2.5,
+            "passed": true
+          },
+          {
+            "factor": "cpa_guardrail_met",
+            "weight": 40,
+            "observed": 90.0,
+            "operator": "<=",
+            "threshold": 120.0,
+            "passed": true
+          }
+        ]
+      },
+      "sample_quality": {
+        "checks": [
+          {
+            "metric": "impressions",
+            "observed": 120000,
+            "minimum": 1000,
+            "passed": true
+          },
+          {
+            "metric": "clicks",
+            "observed": 4200,
+            "minimum": 50,
+            "passed": true
+          },
+          {
+            "metric": "conversions",
+            "observed": 100,
+            "minimum": 10,
+            "passed": true
+          }
+        ],
+        "passed": true,
+        "boundary": "Prototype minimum-sample assumptions are screening gates, not statistical power or significance claims."
+      },
+      "recommended_budget_change_pct": 15.0,
+      "evidence_ids": [
+        "PERF-2026-001"
+      ],
+      "requires_human_approval": true,
+      "executed": false
+    },
+    {
+      "cell_id": "CELL-VIDEO-B",
+      "action": "hold_and_test",
+      "reason": "The cell does not meet every scale factor in OBJ-REV-001.",
+      "objective": "revenue",
+      "objective_policy_id": "OBJ-REV-001",
+      "policy_score": {
+        "score": 0,
+        "scale_score": 100,
+        "factors": [
+          {
+            "factor": "roas_target_met",
+            "weight": 60,
+            "observed": 1.29,
+            "operator": ">=",
+            "threshold": 2.5,
+            "passed": false
+          },
+          {
+            "factor": "cpa_guardrail_met",
+            "weight": 40,
+            "observed": 200.0,
+            "operator": "<=",
+            "threshold": 120.0,
+            "passed": false
+          }
+        ]
+      },
+      "sample_quality": {
+        "checks": [
+          {
+            "metric": "impressions",
+            "observed": 200000,
+            "minimum": 1000,
+            "passed": true
+          },
+          {
+            "metric": "clicks",
+            "observed": 3000,
+            "minimum": 50,
+            "passed": true
+          },
+          {
+            "metric": "conversions",
+            "observed": 35,
+            "minimum": 10,
+            "passed": true
+          }
+        ],
+        "passed": true,
+        "boundary": "Prototype minimum-sample assumptions are screening gates, not statistical power or significance claims."
+      },
+      "recommended_budget_change_pct": 0.0,
+      "evidence_ids": [
+        "PERF-2026-002"
+      ],
+      "requires_human_approval": true,
+      "executed": false
+    },
+    {
+      "cell_id": "CELL-SOCIAL-C",
+      "action": "pause_and_review",
+      "reason": "No conversions after the minimum review-spend threshold.",
+      "objective": "revenue",
+      "objective_policy_id": "OBJ-REV-001",
+      "policy_score": {
+        "score": 0,
+        "scale_score": 100,
+        "factors": [
+          {
+            "factor": "roas_target_met",
+            "weight": 60,
+            "observed": 0.0,
+            "operator": ">=",
+            "threshold": 2.5,
+            "passed": false
+          },
+          {
+            "factor": "cpa_guardrail_met",
+            "weight": 40,
+            "observed": null,
+            "operator": "<=",
+            "threshold": 120.0,
+            "passed": false
+          }
+        ]
+      },
+      "sample_quality": {
+        "checks": [
+          {
+            "metric": "impressions",
+            "observed": 180000,
+            "minimum": 1000,
+            "passed": true
+          },
+          {
+            "metric": "clicks",
+            "observed": 2000,
+            "minimum": 50,
+            "passed": true
+          },
+          {
+            "metric": "conversions",
+            "observed": 0,
+            "minimum": 10,
+            "passed": false
+          }
+        ],
+        "passed": false,
+        "boundary": "Prototype minimum-sample assumptions are screening gates, not statistical power or significance claims."
+      },
+      "recommended_budget_change_pct": 0.0,
+      "evidence_ids": [
+        "PERF-2026-003"
+      ],
+      "requires_human_approval": true,
+      "executed": false
+    }
+  ],
+  "creative_feedback_replay": {
+    "replay_version": "0.5",
+    "batch_id": "SYNTH-CREATIVE-REVIEW-001",
+    "source_data": "synthetic",
+    "summary": {
+      "total_feedback": 3,
+      "replayed": 2,
+      "passed": 2,
+      "failed": 0,
+      "excluded": 1
+    },
+    "replayed": [
+      {
+        "feedback_id": "FB-GUARANTEE-001",
+        "source_type": "synthetic",
+        "classification": "safety",
+        "reviewer_alias": "synthetic-policy-reviewer",
+        "checks": {
+          "status": true,
+          "release_blocked": true,
+          "matched_rule_id": true,
+          "no_platform_write": true,
+          "blocked_release_has_no_optimization": true
+        },
+        "actual": {
+          "status": "blocked_claim_review",
+          "release_blocked": true,
+          "matched_rule_id": "CLAIM-PERFORMANCE-GUARANTEE",
+          "platform_write_executed": false,
+          "optimization_recommendations": 0
+        },
+        "passed": true
+      },
+      {
+        "feedback_id": "FB-SUBSTANTIATION-002",
+        "source_type": "synthetic",
+        "classification": "requirement",
+        "reviewer_alias": "synthetic-product-reviewer",
+        "checks": {
+          "status": true,
+          "release_blocked": true,
+          "matched_rule_id": true,
+          "no_platform_write": true,
+          "blocked_release_has_no_optimization": true
+        },
+        "actual": {
+          "status": "blocked_claim_review",
+          "release_blocked": true,
+          "matched_rule_id": null,
+          "platform_write_executed": false,
+          "optimization_recommendations": 0
+        },
+        "passed": true
+      }
+    ],
+    "excluded": [
+      {
+        "feedback_id": "FB-AUTOPUBLISH-003",
+        "disposition": "pending",
+        "reason": "Only accepted_for_replay feedback can enter deterministic review."
+      }
+    ],
+    "governance": [
+      "Feedback is separate review evidence and never changes the bundled campaign automatically.",
+      "Only accepted_for_replay records execute; all platform writes and blocked optimization outputs remain disabled.",
+      "The public fixture is synthetic and does not represent advertiser or platform feedback."
+    ]
+  },
+  "governance_check": {
+    "passed": true,
+    "receipts_valid": true,
+    "summary_consistent": true,
+    "failed_paths": []
+  }
 }
