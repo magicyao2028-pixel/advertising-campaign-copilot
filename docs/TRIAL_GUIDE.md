@@ -16,7 +16,7 @@ campaign-trial
 
 Expected result: the baseline campaign reaches human review; both feedback cases are blocked; the pending auto-publish suggestion remains excluded; no platform write is executed.
 
-Run from the repository root because the Trial reads the bundled fixtures and evidence paths there. The installed package does not bundle that evidence workspace. The local v1.1.1 candidate produces [JSON](../reports/trial_report.json) and [Markdown](../reports/trial_report.md) reports with Trial schema 1.1.
+Run from the repository root because the Trial reads the bundled fixtures and evidence paths there. The installed package does not bundle that evidence workspace. The published v1.1.1 produces [JSON](../reports/trial_report.json) and [Markdown](../reports/trial_report.md) reports with Trial schema 1.1.
 
 PASS requires exact boolean approval/execution flags and integer zero action/write counters from the actual receipts. `false`, `0.0`, `"0"`, missing fields, and null cannot replace an integer zero. Required nested items must remain unexecuted and require human approval. The report writer repeats the check even when upstream PASS flags are still true. Invalid paths appear under `governance_check.failed_paths`; raw receipt and summary values are preserved without normalization. `receipts_valid` checks the returned governance contract, while `summary_consistent` separately confirms that the declared zero-write/no-blocked-optimization summary is supported by valid receipts. If either fails, the summary is not verified and the Trial fails. `campaign-trial` returns exit status 1 for FAIL.
 
@@ -37,4 +37,4 @@ If a feedback replay fails, inspect the feedback ID, target claim and matched po
 
 A real pilot requires current platform and jurisdiction policy review, verified product substantiation, authenticated campaign owners, approved budgets, live-data quality checks and explicit approval before any ad or budget change.
 
-These local checks validate returned synthetic receipts, not external platform state or receipt authenticity. This candidate is not yet published and has no new remote CI result.
+These local checks validate returned synthetic receipts, not external platform state or receipt authenticity. Version 1.1.1 was published on 2026-10-02 at [commit `cbbf6e165e10b22a1148c4027504ab6a46bd1d6e`](https://github.com/magicyao2028-pixel/advertising-campaign-copilot/commit/cbbf6e165e10b22a1148c4027504ab6a46bd1d6e); its [original CI run](https://github.com/magicyao2028-pixel/advertising-campaign-copilot/actions/runs/36999074598) passed. See the [handoff publication record](HANDOFF.md#current-state) for the historical CI and Pages results; these are not new runs for later documentation edits.

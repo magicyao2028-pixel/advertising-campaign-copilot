@@ -1,12 +1,16 @@
 # Changelog
 
-## 1.1.1 - Unreleased (local candidate 2026-10-02)
+## Documentation maintenance - 2026-11-27
+
+- Correct the README, trial guide, handoff and 1.1.1 entry to reflect the verified 2026-10-02 publication; retain the original denial and recovery as history. Package/module 1.1.1 and runtime behavior are unchanged.
+
+## 1.1.1 - 2026-10-02
 
 - P4-S1-R1 recovery: validate required final-report container shapes, render failures from safe diagnostics while preserving raw receipts, and stage both complete report formats before replacing prior outputs; cover pre-existing PASS under missing/null/nonobject receipt mutations.
 - Bind Trial PASS to actual typed approval/execution/write receipts and nested items, with a second check at final report writing even if cached PASS remains true.
 - Preserve invalid receipt values and report their paths; return CLI status 1 for Trial FAIL.
 - Add final-consumer mutation regressions, wheel-installed Trial verification and linked synthetic reports; align package/module metadata at 1.1.1 after the existing 1.1.0 changelog entry.
-- Keep all inputs synthetic and all checks offline; no platform-state attestation, remote CI, publication or production readiness is claimed.
+- Local verification kept all inputs synthetic and all checks offline. The subsequent publication and exact-commit CI/Pages results are linked in the [handoff](docs/HANDOFF.md#current-state); no platform-state attestation or production readiness is claimed.
 
 ## 1.1.0 - 2026-09-09
 

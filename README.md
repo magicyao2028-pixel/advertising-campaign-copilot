@@ -33,9 +33,9 @@ The business scenario is an internal AI-application exploration for Changsha Shi
 - explicit stale visibility for deferred reviews without approval, budget change or platform write;
 - deterministic tests and a static public demo.
 
-The v1.1.1 local maintenance candidate binds Trial PASS to the actual returned approval, execution and write receipts, including their types and nested items. The final report writer rechecks those receipts; invalid receipts produce FAIL and `campaign-trial` exits with status 1. See the [trial guide](docs/TRIAL_GUIDE.md) and [recorded synthetic report](reports/trial_report.json). This is a local receipt-consistency check, not verification of external platform state.
+The published v1.1.1 binds Trial PASS to the actual returned approval, execution and write receipts, including their types and nested items. The final report writer rechecks those receipts; invalid receipts produce FAIL and `campaign-trial` exits with status 1. See the [trial guide](docs/TRIAL_GUIDE.md), [recorded synthetic report](reports/trial_report.json) and [publication record](docs/HANDOFF.md#current-state). This is a local receipt-consistency check, not verification of external platform state.
 
-The P4-S1-R1 local recovery also handles missing, null and malformed final-report containers: raw invalid inputs remain in JSON, diagnostic Markdown reports FAIL, and both formats are prepared before replacing earlier reports. This is not a guarantee of transactional publication across filesystem failures or process crashes.
+The P4-S1-R1 recovery included in v1.1.1 also handles missing, null and malformed final-report containers: raw invalid inputs remain in JSON, diagnostic Markdown reports FAIL, and both formats are prepared before replacing earlier reports. This is not a guarantee of transactional publication across filesystem failures or process crashes.
 
 ## Quick start
 
